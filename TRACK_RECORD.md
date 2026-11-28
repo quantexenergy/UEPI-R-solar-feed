@@ -12,11 +12,10 @@ Each alert is verified 24 hours after it fires. Alerts issued by the live pipeli
 | M-class advance-notice rate¹ | **92.7%** (115/124) |
 | X-class coverage (at onset) | **50.0%** (3/6) |
 | Miss breakdown | 47 early-warning-expired · 10 late · **0 blind** |
-| False alerts | 161/260 |
-| C-class associated | 125/161 false alerts |
+| False alerts | 162/261 |
+| C-class associated | 125/162 false alerts |
 | Median lead time | **6h 13m** |
-| Pending verification | 1 |
-| Last updated | 2026-11-28T18:46:02Z |
+| Last updated | 2026-11-28T19:01:07Z |
 
 ¹ *Advance notice = alert active at onset OR an alert started within the prior 24h (same window as the hit rule), including alerts whose window had already expired before the flare. Separates warning delivery from alert-window timing; not comparable to the preprint's 1:1 hazard-window coverage. The stricter "alert active at onset" coverage is the row above.*
 
@@ -30,14 +29,15 @@ The **Since Fix** column reflects corrected performance.
 | Misses: expired-early / late / blind | 47/10/0 | **44/9/0** |
 | X-class coverage | 50% (3/6) | **50%** (3/6) |
 | X-class hits | 3 | **3** |
-| Precision | 38.1% | **44.8%** |
-| False alerts | 161 | **116** |
+| Precision | 37.9% | **44.5%** |
+| False alerts | 162 | **117** |
 | Median lead time | 6h 13m | **5h 49m** |
-| Alerts | 260 | 210 |
+| Alerts | 261 | 211 |
 
 ## Event Log
 
 ```diff
+- FALSE Alert: 2026-11-27 19:00 UTC  |  No M1.0+ flare within 24h
 - FALSE Alert: 2026-11-20 11:31 UTC  |  No M1.0+ flare within 24h
 + HIT  Alert: 2026-11-19 13:30 UTC  |  Flare: M1.1 at 2026-11-19 13:56 UTC  |  Lead: 25min
 + HIT  Alert: 2026-11-19 09:00 UTC  |  Flare: M2.4 at 2026-11-19 13:14 UTC  |  Lead: 4h 13m
