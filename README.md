@@ -3,7 +3,7 @@
 Continuous M/X-Class Flare Risk Assessment (GOES XRS Only)
 
 ```
-2026-12-03 05:46 UTC | Status: RED   | P(M1.0+ within 24h): 50.8%
+2026-12-03 06:01 UTC | Status: RED   | P(M1.0+ within 24h): 29.7%
 ```
 
 ---
