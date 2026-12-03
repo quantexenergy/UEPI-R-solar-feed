@@ -3,7 +3,7 @@
 Continuous M/X-Class Flare Risk Assessment (GOES XRS Only)
 
 ```
-2026-12-03 11:16 UTC | Status: RED   | P(M1.0+ within 24h): 27.9%
+2026-12-03 11:31 UTC | Status: RED   | P(M1.0+ within 24h): 23.2%
 ```
 
 ---
@@ -44,11 +44,11 @@ The **Since Fix** column reflects corrected performance.
 | Misses: expired-early / late / blind | 48/10/0 | **45/9/0** |
 | X-class coverage | 50% (3/6) | **50%** (3/6) |
 | X-class hits | 3 | **3** |
-| Precision | 37.1% | **44.5%** |
-| False alerts/day | 0.55 | **0.47** |
-| Median lead time | 6.2h | **5.8h** |
-| Alerts | 267 | 211 |
-| Pending | 2 | |
+| Precision | 37.3% | **44.8%** |
+| False alerts/day | 0.54 | **0.46** |
+| Median lead time | 6.2h | **5.6h** |
+| Alerts | 268 | 212 |
+| Pending | 1 | |
 
 ### Verification Rules
 
@@ -79,6 +79,7 @@ Live alerts (onset on/after 2026-02-12) are timestamped via Git commits prior to
 Full log: [`TRACK_RECORD.md`](TRACK_RECORD.md)
 
 ```diff
++ HIT  Alert: 2026-12-02 11:30 UTC  |  Flare: M1.1 at 2026-12-02 14:58 UTC  |  Lead: 3h 27m
 - FALSE Alert: 2026-11-27 19:00 UTC  |  No M1.0+ flare within 24h
 - FALSE Alert: 2026-11-20 11:31 UTC  |  No M1.0+ flare within 24h
 + HIT  Alert: 2026-11-19 13:30 UTC  |  Flare: M1.1 at 2026-11-19 13:56 UTC  |  Lead: 25min
