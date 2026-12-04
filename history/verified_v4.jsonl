@@ -266,3 +266,4 @@
 {"alert_time": "2026-11-20T11:31:22.395901+00:00", "live": true, "methodology_version": 4, "provenance": "live", "result": "false_alert", "verified_utc": "2026-11-21T11:46:04Z"}
 {"alert_time": "2026-11-27T19:00:58.649740+00:00", "live": true, "methodology_version": 4, "provenance": "live", "result": "false_alert", "verified_utc": "2026-11-28T19:01:07Z"}
 {"alert_active_at_flare": true, "alert_time": "2026-12-02T11:30:43.993536+00:00", "flare_class": "M1.1", "flare_source": "authoritative", "flare_time": "2026-12-02T14:58:00Z", "lead_minutes": 207.3, "live": true, "methodology_version": 4, "provenance": "live", "result": "hit", "verified_utc": "2026-12-03T11:31:03Z"}
+{"alert_time": "2026-12-03T05:31:05.982212+00:00", "live": true, "methodology_version": 4, "provenance": "live", "result": "false_alert", "verified_utc": "2026-12-04T05:46:07Z"}
