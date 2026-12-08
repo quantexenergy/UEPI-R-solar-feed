@@ -7,15 +7,15 @@ Each alert is verified 24 hours after it fires. Alerts issued by the live pipeli
 
 | Metric | Value |
 |--------|-------|
-| Verified hits | **100** |
-| M-class coverage (alert active at onset) | **56.3%** (71/126) |
-| M-class advance-notice rate¹ | **92.9%** (117/126) |
+| Verified hits | **102** |
+| M-class coverage (alert active at onset) | **54.4%** (80/147) |
+| M-class advance-notice rate¹ | **90.5%** (133/147) |
 | X-class coverage (at onset) | **50.0%** (3/6) |
-| Miss breakdown | 48 early-warning-expired · 10 late · **0 blind** |
-| False alerts | 163/263 |
-| C-class associated | 125/163 false alerts |
-| Median lead time | **6h 09m** |
-| Last updated | 2026-12-08T02:01:20Z |
+| Miss breakdown | 55 early-warning-expired · 15 late · **0 blind** |
+| False alerts | 161/263 |
+| C-class associated | 147/161 false alerts |
+| Median lead time | **6h 18m** |
+| Last updated | 2026-12-08T02:05:50Z |
 
 ¹ *Advance notice = alert active at onset OR an alert started within the prior 24h (same window as the hit rule), including alerts whose window had already expired before the flare. Separates warning delivery from alert-window timing; not comparable to the preprint's 1:1 hazard-window coverage. The stricter "alert active at onset" coverage is the row above.*
 
@@ -24,66 +24,79 @@ The **Since Fix** column reflects corrected performance.
 
 | Metric | Lifetime | Since Fix (Mar 21) |
 |--------|:--------:|:------------------:|
-| M-class coverage (at onset) | 56.3% (71/126) | **57.9%** (70/121) |
-| M-class advance-notice rate¹ | 92.9% (117/126) | **93.4%** (113/121) |
-| Misses: expired-early / late / blind | 48/10/0 | **45/9/0** |
+| M-class coverage (at onset) | 54.4% (80/147) | **55.6%** (79/142) |
+| M-class advance-notice rate¹ | 90.5% (133/147) | **90.8%** (129/142) |
+| Misses: expired-early / late / blind | 55/15/0 | **52/14/0** |
 | X-class coverage | 50% (3/6) | **50%** (3/6) |
 | X-class hits | 3 | **3** |
-| Precision | 38.0% | **44.6%** |
-| False alerts | 163 | **118** |
-| Median lead time | 6h 09m | **5h 36m** |
+| Precision | 38.8% | **45.5%** |
+| False alerts | 161 | **116** |
+| Median lead time | 6h 18m | **6h 03m** |
 | Alerts | 263 | 213 |
 
 ## Event Log
 
 ```diff
-- FALSE Alert: 2026-12-03 05:31 UTC  |  No M1.0+ flare within 24h
+! C-ASSOCIATED Alert: 2026-12-03 05:31 UTC  |  No M1.0+ (C8.9 at 09:18)
+! MISS Flare: M1.0 at 2026-12-03 05:03 UTC  |  No alert active at onset
 + HIT  Alert: 2026-12-02 11:30 UTC  |  Flare: M1.1 at 2026-12-02 14:58 UTC  |  Lead: 3h 27m
-- FALSE Alert: 2026-11-27 19:00 UTC  |  No M1.0+ flare within 24h
+! C-ASSOCIATED Alert: 2026-11-27 19:00 UTC  |  No M1.0+ (C2.1 at 04:19)
 - FALSE Alert: 2026-11-20 11:31 UTC  |  No M1.0+ flare within 24h
 + HIT  Alert: 2026-11-19 13:30 UTC  |  Flare: M1.1 at 2026-11-19 13:56 UTC  |  Lead: 25min
+! MISS Flare: M2.4 at 2026-11-19 13:14 UTC  |  No alert active at onset
 + HIT  Alert: 2026-11-19 09:00 UTC  |  Flare: M2.4 at 2026-11-19 13:14 UTC  |  Lead: 4h 13m
 + HIT  Alert: 2026-11-19 01:00 UTC  |  Flare: M2.4 at 2026-11-19 13:14 UTC  |  Lead: 12h 13m
 + HIT  Alert: 2026-11-18 13:30 UTC  |  Flare: M2.4 at 2026-11-19 13:14 UTC  |  Lead: 23h 43m
-- FALSE Alert: 2026-11-18 05:45 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-17 21:45 UTC  |  No M1.0+ flare within 24h
+! C-ASSOCIATED Alert: 2026-11-18 05:45 UTC  |  No M1.0+ (C6.6 at 06:12)
+! C-ASSOCIATED Alert: 2026-11-17 21:45 UTC  |  No M1.0+ (C7.2 at 00:22)
+! MISS Flare: M1.7 at 2026-11-17 21:34 UTC  |  No alert active at onset
 + HIT  Alert: 2026-11-17 16:00 UTC  |  Flare: M1.7 at 2026-11-17 21:34 UTC  |  Lead: 5h 33m
+! MISS Flare: M1.1 at 2026-11-17 15:39 UTC  |  No alert active at onset
 + HIT  Alert: 2026-11-17 06:00 UTC  |  Flare: M1.1 at 2026-11-17 15:39 UTC  |  Lead: 9h 38m
 + HIT  Alert: 2026-11-16 16:46 UTC  |  Flare: M1.1 at 2026-11-17 15:39 UTC  |  Lead: 22h 52m
-- FALSE Alert: 2026-11-16 07:01 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-13 18:30 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-12 11:30 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-12 03:45 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-11 21:15 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-10 08:31 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-10 00:01 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-09 14:31 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-09 01:16 UTC  |  No M1.0+ flare within 24h
+! C-ASSOCIATED Alert: 2026-11-16 07:01 UTC  |  No M1.0+ (C5.3 at 16:23)
+! C-ASSOCIATED Alert: 2026-11-13 18:30 UTC  |  No M1.0+ (C4.4 at 06:02)
+! C-ASSOCIATED Alert: 2026-11-12 11:30 UTC  |  No M1.0+ (C2.7 at 12:23)
+! C-ASSOCIATED Alert: 2026-11-12 03:45 UTC  |  No M1.0+ (C4.9 at 11:03)
+! C-ASSOCIATED Alert: 2026-11-11 21:15 UTC  |  No M1.0+ (C7.0 at 03:23)
+! MISS Flare: M1.7 at 2026-11-11 21:06 UTC  |  No alert active at onset
+! C-ASSOCIATED Alert: 2026-11-10 08:31 UTC  |  No M1.0+ (C8.4 at 09:41)
+! C-ASSOCIATED Alert: 2026-11-10 00:01 UTC  |  No M1.0+ (C9.3 at 08:11)
+! C-ASSOCIATED Alert: 2026-11-09 14:31 UTC  |  No M1.0+ (C9.3 at 08:11)
+! C-ASSOCIATED Alert: 2026-11-09 01:16 UTC  |  No M1.0+ (C5.7 at 04:03)
 + HIT  Alert: 2026-11-08 15:46 UTC  |  Flare: M1.1 at 2026-11-08 18:15 UTC  |  Lead: 2h 28m
+! MISS Flare: M1.1 at 2026-11-08 15:29 UTC  |  No alert active at onset
 + HIT  Alert: 2026-11-08 08:01 UTC  |  Flare: M1.1 at 2026-11-08 15:29 UTC  |  Lead: 7h 27m
+! MISS Flare: M1.7 at 2026-11-08 07:33 UTC  |  No alert active at onset
 + HIT  Alert: 2026-11-07 17:01 UTC  |  Flare: M1.4 at 2026-11-07 17:11 UTC  |  Lead: 10min
 + HIT  Alert: 2026-11-07 12:16 UTC  |  Flare: M1.2 at 2026-11-07 12:26 UTC  |  Lead: 10min
 + HIT  Alert: 2026-11-07 07:46 UTC  |  Flare: M1.2 at 2026-11-07 12:26 UTC  |  Lead: 4h 39m
 + HIT  Alert: 2026-11-07 01:01 UTC  |  Flare: M1.2 at 2026-11-07 12:26 UTC  |  Lead: 11h 24m
-- FALSE Alert: 2026-11-06 03:01 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-05 18:46 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-19 09:16 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-18 04:00 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-16 15:49 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-16 00:31 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-15 16:01 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-14 02:16 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-13 16:46 UTC  |  No M1.0+ flare within 24h
+! C-ASSOCIATED Alert: 2026-11-06 03:01 UTC  |  No M1.0+ (C5.9 at 00:47)
+! C-ASSOCIATED Alert: 2026-11-05 18:46 UTC  |  No M1.0+ (C5.6 at 02:30)
+! MISS Flare: M3.5 at 2026-11-05 18:21 UTC  |  No alert active at onset
+! C-ASSOCIATED Alert: 2026-10-19 09:16 UTC  |  No M1.0+ (C3.5 at 02:36)
+! MISS Flare: M1.6 at 2026-10-19 08:54 UTC  |  No alert active at onset
+! C-ASSOCIATED Alert: 2026-10-18 04:00 UTC  |  No M1.0+ (C3.7 at 06:27)
+! C-ASSOCIATED Alert: 2026-10-16 15:49 UTC  |  No M1.0+ (C6.0 at 19:11)
+! MISS Flare: M1.3 at 2026-10-16 15:38 UTC  |  No alert active at onset
++ HIT  Alert: 2026-10-16 00:31 UTC  |  Flare: M1.3 at 2026-10-16 15:38 UTC  |  Lead: 15h 06m
++ HIT  Alert: 2026-10-15 16:01 UTC  |  Flare: M1.3 at 2026-10-16 15:38 UTC  |  Lead: 23h 36m
+! C-ASSOCIATED Alert: 2026-10-14 02:16 UTC  |  No M1.0+ (C2.8 at 02:00)
+! C-ASSOCIATED Alert: 2026-10-13 16:46 UTC  |  No M1.0+ (C6.9 at 01:59)
 + HIT  Alert: 2026-10-10 14:15 UTC  |  Flare: M6.4 at 2026-10-10 14:58 UTC  |  Lead: 42min
+! MISS Flare: M1.2 at 2026-10-10 13:56 UTC  |  No alert active at onset
 + HIT  Alert: 2026-10-10 04:45 UTC  |  Flare: M1.2 at 2026-10-10 13:56 UTC  |  Lead: 9h 10m
 + HIT  Alert: 2026-10-10 00:00 UTC  |  Flare: M1.2 at 2026-10-10 13:56 UTC  |  Lead: 13h 55m
 + HIT  Alert: 2026-10-09 13:30 UTC  |  Flare: M1.3 at 2026-10-09 13:55 UTC  |  Lead: 24min
 + HIT  Alert: 2026-10-09 05:45 UTC  |  Flare: M1.3 at 2026-10-09 13:55 UTC  |  Lead: 8h 09m
 + HIT  Alert: 2026-10-08 22:51 UTC  |  Flare: M1.3 at 2026-10-09 13:55 UTC  |  Lead: 15h 03m
 + HIT  Alert: 2026-10-08 15:46 UTC  |  Flare: M1.3 at 2026-10-09 13:55 UTC  |  Lead: 22h 09m
-- FALSE Alert: 2026-10-07 13:13 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-06 15:16 UTC  |  No M1.0+ flare within 24h
+! MISS Flare: M6.7 at 2026-10-08 15:29 UTC  |  No alert active at onset
+! C-ASSOCIATED Alert: 2026-10-07 13:13 UTC  |  No M1.0+ (C1.6 at 00:45)
+! C-ASSOCIATED Alert: 2026-10-06 15:16 UTC  |  No M1.0+ (C7.9 at 12:49)
 + HIT  Alert: 2026-10-05 18:57 UTC  |  Flare: M1.4 at 2026-10-06 05:38 UTC  |  Lead: 10h 40m
+! MISS Flare: M1.0 at 2026-10-05 18:36 UTC  |  No alert active at onset
 - FALSE Alert: 2026-09-30 03:01 UTC  |  No M1.0+ flare within 24h
 ! C-ASSOCIATED Alert: 2026-09-20 23:15 UTC  |  No M1.0+ (C1.2 at 06:21)
 - FALSE Alert: 2026-09-19 19:28 UTC  |  No M1.0+ flare within 24h

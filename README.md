@@ -3,7 +3,7 @@
 Continuous M/X-Class Flare Risk Assessment (GOES XRS Only)
 
 ```
-2026-12-08 02:01 UTC | Status: QUIET | P(M1.0+ within 24h): 15.6%
+2026-12-08 02:05 UTC | Status: QUIET | P(M1.0+ within 24h): 15.9%
 ```
 
 ---
@@ -13,9 +13,9 @@ Continuous M/X-Class Flare Risk Assessment (GOES XRS Only)
 Castillo, A. (2026). *UEPI-R: Real-Time Early Warning for M- and X-Class Solar Flares Using Causal Regime Detection on GOES XRS Data.*
 DOI: [10.22541/essoar.177177373.33605226/v1](https://doi.org/10.22541/essoar.177177373.33605226/v1)
 
-**16-year backtest** (2010-2025 NOAA GOES XRS data; the run cited in the paper). Backtest figures are not directly comparable to live operation — see the live track record below.
+**16-year backtest** (2010-2025 NOAA GOES XRS data; the run cited in the paper). These are in-sample figures: the detector and its probability calibration were tuned on this same period. They are not directly comparable to live operation — see the live track record below.
 
-| Metric | Backtest value |
+| Metric | Backtest value (in-sample) |
 |--------|-------|
 | X-class detection | **97.2%** (137/141) |
 | M/X detection | 64-71% (matching dependent) |
@@ -24,7 +24,9 @@ DOI: [10.22541/essoar.177177373.33605226/v1](https://doi.org/10.22541/essoar.177
 | Day-level TSS | 0.69 |
 | Brier skill score | 0.38 (calibrated probability) |
 
-**Live performance (independently audited, Feb 21 - Sep 23, 2026):** probability Brier skill 0.17 (hourly scoring; 0.13 scored across all published snapshots), vs 0.08 for NOAA's official daily M-class forecast scored over the same days. The lead over NOAA is not yet statistically significant (95% CI -0.01 to +0.20 on ~7 months of live data). Tier calibration verified live against NOAA's science-grade flare list — see the probability table below.
+**Live performance (independently audited, Feb 21 - Sep 23, 2026):** probability Brier skill 0.17 (hourly scoring; 0.13 scored across all published snapshots), vs 0.08 for NOAA's official daily M-class forecast scored over the same days. The difference was not statistically significant (95% CI -0.01 to +0.20 on ~7 months of live data). Tier calibration verified live against NOAA's science-grade flare list — see the probability table below.
+
+**Out-of-sample check (pre-registered, October 2026):** on Solar Cycle 23 (2002-2008, 2,449 days), a period outside the 2010-2025 tuning window, the daily probability did not beat NOAA's official forecast (Brier skill 0.24 vs 0.29; a statistical tie, 95% CI of the difference -0.11 to +0.02) and scored below a plain recent-X-ray-flux baseline (0.31). The live-period lead over NOAA above should therefore not be read as an established advantage.
 
 UEPI-R identifies elevated flare-risk periods using causal regime detection on GOES XRS flux. During active periods, the system maintains elevated risk state and calibrated probability output. It is not a point-in-time onset predictor.
 
@@ -39,15 +41,22 @@ The **Since Fix** column reflects corrected performance.
 
 | Metric | Lifetime | Since Fix (Mar 21) |
 |--------|:--------:|:------------------:|
-| M-class coverage (at onset) | 56.3% (71/126) | **57.9%** (70/121) |
-| M-class advance-notice rate¹ | 92.9% (117/126) | **93.4%** (113/121) |
-| Misses: expired-early / late / blind | 48/10/0 | **45/9/0** |
+| M-class coverage (at onset) | 54.4% (80/147) | **55.6%** (79/142) |
+| M-class advance-notice rate¹ | 90.5% (133/147) | **90.8%** (129/142) |
+| Misses: expired-early / late / blind | 55/15/0 | **52/14/0** |
 | X-class coverage | 50% (3/6) | **50%** (3/6) |
 | X-class hits | 3 | **3** |
-| Precision | 37.2% | **44.6%** |
-| False alerts/day | 0.55 | **0.46** |
-| Median lead time | 6.2h | **5.6h** |
-| Alerts | 269 | 213 |
+| Precision | 38.8% | **45.5%** |
+| False alerts/day | 0.55 | **0.45** |
+| Median lead time | 6.3h | **6.1h** |
+| Alerts | 263 | 213 |
+| Distinct flares behind the hits³ | 75 | |
+| Time on alert | 19% | |
+| Reference rule⁴: M/X coverage at onset | 73.2% (112/153) at 23% time on | |
+
+³ *One flare can validate several alerts (the hit rule does not claim flares), so hits exceed the number of different flares behind them.*
+
+⁴ *Reference rule with no detector: stay on alert for 24 hours after the start of every M1.0+ flare. Scored with the same at-onset rule over the same live period, it covers 112/153 M/X flares while on 23% of the time; the UEPI-R alert covers 83/153 while on 19% of the time. The reference rule cannot cover the first flare after a quiet day; it is shown so the alert can be judged against simple flare persistence.*
 
 ### Verification Rules
 
@@ -60,6 +69,8 @@ The **Since Fix** column reflects corrected performance.
 - **Advance-notice rate¹:** Fraction of flares covered at onset OR preceded by an alert start within 24h
 - **Miss mechanisms:** expired-early (alert started ≤24h before onset, window closed too soon) / late (alert ≤6h after) / blind (neither)
 - **Pending:** Hazard window not yet expired
+
+Flare onsets through 2026-12-06T22:21:00Z are taken from the NCEI GOES flare summary list. Onsets after that are read from NOAA's 7-day list and saved in the flare log, so they stay in these totals after they leave the 7-day list.
 
 Live alerts (onset on/after 2026-02-12) are timestamped via Git commits prior to flare occurrence; earlier backfilled alerts are excluded from live statistics.
 
@@ -78,53 +89,66 @@ Live alerts (onset on/after 2026-02-12) are timestamped via Git commits prior to
 Full log: [`TRACK_RECORD.md`](TRACK_RECORD.md)
 
 ```diff
-- FALSE Alert: 2026-12-03 05:31 UTC  |  No M1.0+ flare within 24h
+! C-ASSOCIATED Alert: 2026-12-03 05:31 UTC  |  No M1.0+ (C8.9 at 09:18)
+! MISS Flare: M1.0 at 2026-12-03 05:03 UTC  |  No alert active at onset
 + HIT  Alert: 2026-12-02 11:30 UTC  |  Flare: M1.1 at 2026-12-02 14:58 UTC  |  Lead: 3h 27m
-- FALSE Alert: 2026-11-27 19:00 UTC  |  No M1.0+ flare within 24h
+! C-ASSOCIATED Alert: 2026-11-27 19:00 UTC  |  No M1.0+ (C2.1 at 04:19)
 - FALSE Alert: 2026-11-20 11:31 UTC  |  No M1.0+ flare within 24h
 + HIT  Alert: 2026-11-19 13:30 UTC  |  Flare: M1.1 at 2026-11-19 13:56 UTC  |  Lead: 25min
+! MISS Flare: M2.4 at 2026-11-19 13:14 UTC  |  No alert active at onset
 + HIT  Alert: 2026-11-19 09:00 UTC  |  Flare: M2.4 at 2026-11-19 13:14 UTC  |  Lead: 4h 13m
 + HIT  Alert: 2026-11-19 01:00 UTC  |  Flare: M2.4 at 2026-11-19 13:14 UTC  |  Lead: 12h 13m
 + HIT  Alert: 2026-11-18 13:30 UTC  |  Flare: M2.4 at 2026-11-19 13:14 UTC  |  Lead: 23h 43m
-- FALSE Alert: 2026-11-18 05:45 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-17 21:45 UTC  |  No M1.0+ flare within 24h
+! C-ASSOCIATED Alert: 2026-11-18 05:45 UTC  |  No M1.0+ (C6.6 at 06:12)
+! C-ASSOCIATED Alert: 2026-11-17 21:45 UTC  |  No M1.0+ (C7.2 at 00:22)
+! MISS Flare: M1.7 at 2026-11-17 21:34 UTC  |  No alert active at onset
 + HIT  Alert: 2026-11-17 16:00 UTC  |  Flare: M1.7 at 2026-11-17 21:34 UTC  |  Lead: 5h 33m
+! MISS Flare: M1.1 at 2026-11-17 15:39 UTC  |  No alert active at onset
 + HIT  Alert: 2026-11-17 06:00 UTC  |  Flare: M1.1 at 2026-11-17 15:39 UTC  |  Lead: 9h 38m
 + HIT  Alert: 2026-11-16 16:46 UTC  |  Flare: M1.1 at 2026-11-17 15:39 UTC  |  Lead: 22h 52m
-- FALSE Alert: 2026-11-16 07:01 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-13 18:30 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-12 11:30 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-12 03:45 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-11 21:15 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-10 08:31 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-10 00:01 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-09 14:31 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-09 01:16 UTC  |  No M1.0+ flare within 24h
+! C-ASSOCIATED Alert: 2026-11-16 07:01 UTC  |  No M1.0+ (C5.3 at 16:23)
+! C-ASSOCIATED Alert: 2026-11-13 18:30 UTC  |  No M1.0+ (C4.4 at 06:02)
+! C-ASSOCIATED Alert: 2026-11-12 11:30 UTC  |  No M1.0+ (C2.7 at 12:23)
+! C-ASSOCIATED Alert: 2026-11-12 03:45 UTC  |  No M1.0+ (C4.9 at 11:03)
+! C-ASSOCIATED Alert: 2026-11-11 21:15 UTC  |  No M1.0+ (C7.0 at 03:23)
+! MISS Flare: M1.7 at 2026-11-11 21:06 UTC  |  No alert active at onset
+! C-ASSOCIATED Alert: 2026-11-10 08:31 UTC  |  No M1.0+ (C8.4 at 09:41)
+! C-ASSOCIATED Alert: 2026-11-10 00:01 UTC  |  No M1.0+ (C9.3 at 08:11)
+! C-ASSOCIATED Alert: 2026-11-09 14:31 UTC  |  No M1.0+ (C9.3 at 08:11)
+! C-ASSOCIATED Alert: 2026-11-09 01:16 UTC  |  No M1.0+ (C5.7 at 04:03)
 + HIT  Alert: 2026-11-08 15:46 UTC  |  Flare: M1.1 at 2026-11-08 18:15 UTC  |  Lead: 2h 28m
+! MISS Flare: M1.1 at 2026-11-08 15:29 UTC  |  No alert active at onset
 + HIT  Alert: 2026-11-08 08:01 UTC  |  Flare: M1.1 at 2026-11-08 15:29 UTC  |  Lead: 7h 27m
+! MISS Flare: M1.7 at 2026-11-08 07:33 UTC  |  No alert active at onset
 + HIT  Alert: 2026-11-07 17:01 UTC  |  Flare: M1.4 at 2026-11-07 17:11 UTC  |  Lead: 10min
 + HIT  Alert: 2026-11-07 12:16 UTC  |  Flare: M1.2 at 2026-11-07 12:26 UTC  |  Lead: 10min
 + HIT  Alert: 2026-11-07 07:46 UTC  |  Flare: M1.2 at 2026-11-07 12:26 UTC  |  Lead: 4h 39m
 + HIT  Alert: 2026-11-07 01:01 UTC  |  Flare: M1.2 at 2026-11-07 12:26 UTC  |  Lead: 11h 24m
-- FALSE Alert: 2026-11-06 03:01 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-11-05 18:46 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-19 09:16 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-18 04:00 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-16 15:49 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-16 00:31 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-15 16:01 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-14 02:16 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-13 16:46 UTC  |  No M1.0+ flare within 24h
+! C-ASSOCIATED Alert: 2026-11-06 03:01 UTC  |  No M1.0+ (C5.9 at 00:47)
+! C-ASSOCIATED Alert: 2026-11-05 18:46 UTC  |  No M1.0+ (C5.6 at 02:30)
+! MISS Flare: M3.5 at 2026-11-05 18:21 UTC  |  No alert active at onset
+! C-ASSOCIATED Alert: 2026-10-19 09:16 UTC  |  No M1.0+ (C3.5 at 02:36)
+! MISS Flare: M1.6 at 2026-10-19 08:54 UTC  |  No alert active at onset
+! C-ASSOCIATED Alert: 2026-10-18 04:00 UTC  |  No M1.0+ (C3.7 at 06:27)
+! C-ASSOCIATED Alert: 2026-10-16 15:49 UTC  |  No M1.0+ (C6.0 at 19:11)
+! MISS Flare: M1.3 at 2026-10-16 15:38 UTC  |  No alert active at onset
++ HIT  Alert: 2026-10-16 00:31 UTC  |  Flare: M1.3 at 2026-10-16 15:38 UTC  |  Lead: 15h 06m
++ HIT  Alert: 2026-10-15 16:01 UTC  |  Flare: M1.3 at 2026-10-16 15:38 UTC  |  Lead: 23h 36m
+! C-ASSOCIATED Alert: 2026-10-14 02:16 UTC  |  No M1.0+ (C2.8 at 02:00)
+! C-ASSOCIATED Alert: 2026-10-13 16:46 UTC  |  No M1.0+ (C6.9 at 01:59)
 + HIT  Alert: 2026-10-10 14:15 UTC  |  Flare: M6.4 at 2026-10-10 14:58 UTC  |  Lead: 42min
+! MISS Flare: M1.2 at 2026-10-10 13:56 UTC  |  No alert active at onset
 + HIT  Alert: 2026-10-10 04:45 UTC  |  Flare: M1.2 at 2026-10-10 13:56 UTC  |  Lead: 9h 10m
 + HIT  Alert: 2026-10-10 00:00 UTC  |  Flare: M1.2 at 2026-10-10 13:56 UTC  |  Lead: 13h 55m
 + HIT  Alert: 2026-10-09 13:30 UTC  |  Flare: M1.3 at 2026-10-09 13:55 UTC  |  Lead: 24min
 + HIT  Alert: 2026-10-09 05:45 UTC  |  Flare: M1.3 at 2026-10-09 13:55 UTC  |  Lead: 8h 09m
 + HIT  Alert: 2026-10-08 22:51 UTC  |  Flare: M1.3 at 2026-10-09 13:55 UTC  |  Lead: 15h 03m
 + HIT  Alert: 2026-10-08 15:46 UTC  |  Flare: M1.3 at 2026-10-09 13:55 UTC  |  Lead: 22h 09m
-- FALSE Alert: 2026-10-07 13:13 UTC  |  No M1.0+ flare within 24h
-- FALSE Alert: 2026-10-06 15:16 UTC  |  No M1.0+ flare within 24h
+! MISS Flare: M6.7 at 2026-10-08 15:29 UTC  |  No alert active at onset
+! C-ASSOCIATED Alert: 2026-10-07 13:13 UTC  |  No M1.0+ (C1.6 at 00:45)
+! C-ASSOCIATED Alert: 2026-10-06 15:16 UTC  |  No M1.0+ (C7.9 at 12:49)
 + HIT  Alert: 2026-10-05 18:57 UTC  |  Flare: M1.4 at 2026-10-06 05:38 UTC  |  Lead: 10h 40m
+! MISS Flare: M1.0 at 2026-10-05 18:36 UTC  |  No alert active at onset
 - FALSE Alert: 2026-09-30 03:01 UTC  |  No M1.0+ flare within 24h
 ! C-ASSOCIATED Alert: 2026-09-20 23:15 UTC  |  No M1.0+ (C1.2 at 06:21)
 - FALSE Alert: 2026-09-19 19:28 UTC  |  No M1.0+ flare within 24h
@@ -399,17 +423,11 @@ Full log: [`TRACK_RECORD.md`](TRACK_RECORD.md)
 + HIT  Alert: 2026-02-13 00:00 UTC  |  Flare: M1.0 at 2026-02-13 08:28 UTC  |  Lead: 8h 27m
 + HIT  Alert: 2026-02-12 18:10 UTC  |  Flare: M1.0 at 2026-02-13 08:28 UTC  |  Lead: 14h 17m
 ! MISS Flare: M1.4 at 2026-02-12 02:29 UTC  |  No alert active at onset
-+ HIT  Alert: 2026-02-11 13:00 UTC  |  Flare: M1.4 at 2026-02-12 02:29 UTC  |  Lead: 13h 29m
 ! MISS Flare: M1.4 at 2026-02-11 12:47 UTC  |  No alert active at onset
-+ HIT  Alert: 2026-02-11 07:50 UTC  |  Flare: M1.4 at 2026-02-11 12:47 UTC  |  Lead: 4h 57m
 ! MISS Flare: M1.3 at 2026-02-11 00:50 UTC  |  No alert active at onset
 ! MISS Flare: M1.1 at 2026-02-11 00:29 UTC  |  No alert active at onset
 ! MISS Flare: M1.2 at 2026-02-10 23:56 UTC  |  No alert active at onset
-! C-ASSOCIATED Alert: 2026-02-09 18:17 UTC  |  No M1.0+ (C9.2 at 22:53)
-+ HIT  Alert: 2026-02-09 01:57 UTC  |  Flare: M2.8 at 2026-02-09 02:14 UTC  |  Lead: 17min
-+ HIT  Alert: 2026-02-08 11:26 UTC  |  Flare: M1.7 at 2026-02-08 11:32 UTC  |  Lead: 6min
 ! MISS Flare: M1.8 at 2026-02-08 11:13 UTC  |  No alert active at onset
-+ HIT  Alert: 2026-02-08 04:39 UTC  |  Flare: M1.8 at 2026-02-08 11:13 UTC  |  Lead: 6h 34m
 ```
 
 ---
@@ -422,13 +440,13 @@ UEPI-R monitors GOES XRS irradiance to identify periods of elevated solar flare 
 - Fully causal (no future data)
 - Calibrated P(M1.0+ within 24h) updated every 15 minutes
 - Binary risk flag (`red_alert`) for automated downstream triggers
-- 97% of X-class flares in 2010-2025 occurred during flagged risk periods
+- 97% of X-class flares in the 2010-2025 backtest occurred during flagged risk periods (live: see table above)
 
 Runs automatically every 15 minutes via GitHub Actions.
 
 ## Probability Interpretation
 
-The climatological base rate is ~20%: roughly one in five 15-minute samples falls within 24 hours of an M1.0+ flare. Probabilities are isotonically calibrated against 2010-2025 GOES data (backtest Brier skill 0.38; independently audited live: 0.17 hourly / 0.13 all-snapshots, Feb-Sep 2026).
+The climatological base rate is ~20%: roughly one in five 15-minute samples falls within 24 hours of an M1.0+ flare. Probabilities are isotonically calibrated against 2010-2025 GOES data (backtest Brier skill 0.38, in-sample; independently audited live: 0.17 hourly / 0.13 all-snapshots, Feb-Sep 2026).
 
 | P(M1.0+ 24h) | Level | Observed rate (backtest / live²) | Time in tier (backtest / live²) |
 |---|---|---|---|
@@ -460,7 +478,10 @@ curl -s https://raw.githubusercontent.com/quantexenergy/UEPI-R-solar-feed/main/u
 | [`uepi_r_public_transitions.json`](uepi_r_public_transitions.json) | Recent transitions |
 | [`verified_scorecard.json`](verified_scorecard.json) | Live verification stats |
 | [`history/transitions.jsonl`](history/transitions.jsonl) | Full alert history |
-| [`history/verified.jsonl`](history/verified.jsonl) | Full verification log |
+| [`history/verified_v4.1.jsonl`](history/verified_v4.1.jsonl) | Verification log (current) |
+| [`history/verified_v4.jsonl`](history/verified_v4.jsonl) | Previous verification log (kept unchanged) |
+| [`history/verified.jsonl`](history/verified.jsonl) | Pre-v4 verification log (kept unchanged) |
+| [`history/noaa_flares.jsonl`](history/noaa_flares.jsonl) | M/X flare log used for the miss list |
 
 ---
 
