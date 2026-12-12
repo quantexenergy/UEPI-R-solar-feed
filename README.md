@@ -3,7 +3,7 @@
 Continuous M/X-Class Flare Risk Assessment (GOES XRS Only)
 
 ```
-2026-12-12 00:15 UTC | Status: QUIET | P(M1.0+ within 24h): 14.3%
+2026-12-12 00:30 UTC | Status: RED   | P(M1.0+ within 24h): 24.5%
 ```
 
 ---
@@ -53,6 +53,7 @@ The **Since Fix** column reflects corrected performance.
 | Distinct flares behind the hits³ | 75 | |
 | Time on alert | 19% | |
 | Reference rule⁴: M/X coverage at onset | 73.2% (112/153) at 22% time on | |
+| Pending | 1 | |
 
 ³ *One flare can validate several alerts (the hit rule does not claim flares), so hits exceed the number of different flares behind them.*
 
