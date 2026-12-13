@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-12-13T15:45:58Z",
-  "total_alerts": 265,
+  "updated_utc": "2026-12-13T16:00:59Z",
+  "total_alerts": 266,
   "verified_hits": 102,
   "verified_false": 162,
-  "pending": 1,
+  "pending": 2,
   "m_class_hits": 99,
   "m_class_hit_rate": 0.375,
   "x_class_hits": 3,
