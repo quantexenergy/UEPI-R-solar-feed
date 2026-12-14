@@ -269,3 +269,4 @@
 {"alert_time": "2026-12-03T05:31:05.982212+00:00", "c_class": "C8.9", "c_class_time": "2026-12-03T09:18:00Z", "live": true, "methodology_version": 4, "provenance": "live", "result": "false_alert", "verified_utc": "2026-12-08T02:05:50Z"}
 {"alert_time": "2026-12-12T00:30:45.304332+00:00", "live": true, "methodology_version": 4, "provenance": "live", "result": "false_alert", "verified_utc": "2026-12-13T00:30:45Z"}
 {"alert_time": "2026-12-12T21:15:44.962817+00:00", "live": true, "methodology_version": 4, "provenance": "live", "result": "false_alert", "verified_utc": "2026-12-13T21:16:01Z"}
+{"alert_time": "2026-12-13T16:00:57.964801+00:00", "live": true, "methodology_version": 4, "provenance": "live", "result": "false_alert", "verified_utc": "2026-12-14T16:01:11Z"}
