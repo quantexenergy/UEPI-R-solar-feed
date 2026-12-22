@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-22T03:00:43Z",
+  "updated_utc": "2026-12-22T03:06:15Z",
   "total_alerts": 266,
   "verified_hits": 102,
   "verified_false": 164,
@@ -35,7 +35,7 @@
     "baseline_covered": 112,
     "baseline_coverage": 0.732,
     "baseline_time_fraction": 0.216,
-    "alert_time_fraction": 0.187,
+    "alert_time_fraction": 0.186,
     "alert_covered": 83,
     "alert_coverage": 0.542
   },
