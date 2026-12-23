@@ -3,7 +3,7 @@
 Continuous M/X-Class Flare Risk Assessment (GOES XRS Only)
 
 ```
-2026-12-23 16:18 UTC | Status: QUIET | P(M1.0+ within 24h): 2.6%
+2026-12-23 16:31 UTC | Status: QUIET | P(M1.0+ within 24h): 2.6%
 ```
 
 ---
@@ -52,11 +52,11 @@ The **Since Fix** column reflects corrected performance.
 | Alerts | 266 | 216 |
 | Distinct flares behind the hits³ | 75 | |
 | Time on alert | 19% | |
-| Reference rule⁴: M/X coverage at onset | 73.2% (112/153) at 22% time on | |
+| Reference rule⁴: M/X coverage at onset | 73.2% (112/153) at 21% time on | |
 
 ³ *One flare can validate several alerts (the hit rule does not claim flares), so hits exceed the number of different flares behind them.*
 
-⁴ *Reference rule with no detector: stay on alert for 24 hours after the start of every M1.0+ flare. Scored with the same at-onset rule over the same live period, it covers 112/153 M/X flares while on 22% of the time; the UEPI-R alert covers 83/153 while on 19% of the time. The reference rule cannot cover the first flare after a quiet day; it is shown so the alert can be judged against simple flare persistence.*
+⁴ *Reference rule with no detector: stay on alert for 24 hours after the start of every M1.0+ flare. Scored with the same at-onset rule over the same live period, it covers 112/153 M/X flares while on 21% of the time; the UEPI-R alert covers 83/153 while on 19% of the time. The reference rule cannot cover the first flare after a quiet day; it is shown so the alert can be judged against simple flare persistence.*
 
 ### Verification Rules
 
