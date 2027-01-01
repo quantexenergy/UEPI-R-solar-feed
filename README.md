@@ -3,7 +3,7 @@
 Continuous M/X-Class Flare Risk Assessment (GOES XRS Only)
 
 ```
-2027-01-01 21:16 UTC | Status: QUIET | P(M1.0+ within 24h): 29.7%
+2027-01-01 21:31 UTC | Status: QUIET | P(M1.0+ within 24h): 27.0%
 ```
 
 ---
