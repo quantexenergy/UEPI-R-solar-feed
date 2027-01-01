@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01T17:31:09Z",
+  "updated_utc": "2027-01-01T17:46:09Z",
   "total_alerts": 272,
   "verified_hits": 102,
   "verified_false": 169,
@@ -34,7 +34,7 @@
     "flares_total": 153,
     "baseline_covered": 112,
     "baseline_coverage": 0.732,
-    "baseline_time_fraction": 0.209,
+    "baseline_time_fraction": 0.208,
     "alert_time_fraction": 0.184,
     "alert_covered": 83,
     "alert_coverage": 0.542
