@@ -3,7 +3,7 @@
 Continuous M/X-Class Flare Risk Assessment (GOES XRS Only)
 
 ```
-2027-01-02 10:16 UTC | Status: QUIET | P(M1.0+ within 24h): 32.1%
+2027-01-02 10:31 UTC | Status: QUIET | P(M1.0+ within 24h): 31.9%
 ```
 
 ---
@@ -46,14 +46,14 @@ The **Since Fix** column reflects corrected performance.
 | Misses: expired-early / late / blind | 55/15/0 | **52/14/0** |
 | X-class coverage | 50% (3/6) | **50%** (3/6) |
 | X-class hits | 3 | **3** |
-| Precision | 37.6% | **43.9%** |
+| Precision | 37.5% | **43.7%** |
 | False alerts/day | 0.53 | **0.44** |
 | Median lead time | 6.3h | **6.1h** |
-| Alerts | 271 | 221 |
+| Alerts | 272 | 222 |
 | Distinct flares behind the hits³ | 75 | |
 | Time on alert | 18% | |
 | Reference rule⁴: M/X coverage at onset | 73.2% (112/153) at 21% time on | |
-| Pending | 2 | |
+| Pending | 1 | |
 
 ³ *One flare can validate several alerts (the hit rule does not claim flares), so hits exceed the number of different flares behind them.*
 
@@ -90,6 +90,7 @@ Live alerts (onset on/after 2026-02-12) are timestamped via Git commits prior to
 Full log: [`TRACK_RECORD.md`](TRACK_RECORD.md)
 
 ```diff
+- FALSE Alert: 2027-01-01 10:16 UTC  |  No M1.0+ flare within 24h
 - FALSE Alert: 2026-12-31 01:15 UTC  |  No M1.0+ flare within 24h
 - FALSE Alert: 2026-12-30 21:15 UTC  |  No M1.0+ flare within 24h
 - FALSE Alert: 2026-12-30 13:15 UTC  |  No M1.0+ flare within 24h
