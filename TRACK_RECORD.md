@@ -16,7 +16,7 @@ Each alert is verified 24 hours after it fires. Alerts issued by the live pipeli
 | C-class associated | 147/169 false alerts |
 | Median lead time | **6h 18m** |
 | Pending verification | 2 |
-| Last updated | 2027-01-02T00:31:04Z |
+| Last updated | 2027-01-02T00:46:11Z |
 
 ¹ *Advance notice = alert active at onset OR an alert started within the prior 24h (same window as the hit rule), including alerts whose window had already expired before the flare. Separates warning delivery from alert-window timing; not comparable to the preprint's 1:1 hazard-window coverage. The stricter "alert active at onset" coverage is the row above.*
 
